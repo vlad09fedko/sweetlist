@@ -4,18 +4,23 @@ REST API for **SweetList** – a recipe manager and shopping list for confection
 
 **Stack:** Node.js · TypeScript · Express 5 · Sequelize 6 + PostgreSQL · Zod · JWT · multer
 
-## Quick start
+## Quick start (Docker development)
+
+Run these commands from the repository root:
 
 ```bash
-cp .env.example .env          # set JWT_SECRET
-docker compose up -d          # PostgreSQL on :5432 (or use your own and edit DATABASE_URL)
-npm install
-npm run db:sync               # create tables from the models
-npm run db:seed               # optional demo data from the design
-npm run dev                   # http://localhost:5000
+docker compose -f docker-compose.dev.yaml up --build -d
+docker compose -f docker-compose.dev.yaml exec server npm run db:sync
+docker compose -f docker-compose.dev.yaml exec server npm run db:seed
 ```
 
+The API is available at http://localhost:5000. PostgreSQL is published to the host on port `5433`; inside the Compose network the server connects to `database:5432`. If your `.env` files already exist, keep them instead of overwriting them with the examples.
+
 Demo accounts after seeding (password `password123`): `olena@example.com` (Premium), `maria@example.com`.
+
+## Run locally without a container
+
+From the `server` directory, install dependencies with `npm ci`, configure `server/.env`, then run `npm run dev`. PostgreSQL must be reachable using the `DATABASE_URL` in that file.
 
 ## Architecture
 

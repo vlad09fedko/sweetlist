@@ -10,8 +10,7 @@ React + TypeScript front-end for the SweetList API (`sweetlist-server`, branch `
 npm install
 npm run dev                 # http://localhost:3000
 ```
-Backend: `docker compose up -d && npm run db:sync && npm run db:seed && npm run dev`
-(demo login `olena@example.com` / `password123`). Add `http://localhost:5173` to the backend `CORS_ORIGIN`.
+Backend: start the full development stack from the repository root with `docker compose -f docker-compose.dev.yaml up --build -d`, then initialize it with `docker compose -f docker-compose.dev.yaml exec server npm run db:sync` and optionally `docker compose -f docker-compose.dev.yaml exec server npm run db:seed`. The frontend is served on port `3000`; the backend CORS origin is configured for `http://localhost:3000`. Demo login after seeding: `olena@example.com` / `password123`.
 
 ## Architecture (Feature-Sliced Design)
 
